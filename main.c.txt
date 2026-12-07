@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int countEmptyProducts(int inventory[][4],int rows)
+{
+    int total_count = 0;
+
+    for(int i = 0;i < rows;i++)
+    {
+        for(int j = 0;j < 4;j++)
+        {
+           if(inventory[i][j] == 0)
+           {
+               total_count++;
+           }
+        }
+    }
+    return total_count;
+}
+
+int main()
+{
+    int inventory[3][4] =
+    {
+      {12, 5, 0, 8},
+      {3, 0, 7, 2},
+      {0, 9, 4, 0}
+    };
+
+    int result;
+
+    result = countEmptyProducts(inventory,3);
+
+    printf("Empty product slots:%d\n",result);
+    
+    return 0;
+}
